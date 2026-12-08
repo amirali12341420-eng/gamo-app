@@ -142,12 +142,13 @@ export function SneakerVisual({
   framed = false,
 }: SneakerVisualProps) {
   const { theme } = useGamo();
+  const basePath = process.env.NODE_ENV === "production" ? "/gamo-app" : "";
   const candidates = sneaker.imageUrl
     ? [sneaker.imageUrl]
     : [
-        `/sneakers/${sneaker.type}.jpg`,
-        `/sneakers/${sneaker.type}.png`,
-        `/sneakers/${sneaker.type}.webp`,
+        `${basePath}/sneakers/${sneaker.type}.jpg`,
+        `${basePath}/sneakers/${sneaker.type}.png`,
+        `${basePath}/sneakers/${sneaker.type}.webp`,
       ];
 
   const [candidateIdx, setCandidateIdx] = useState(0);
