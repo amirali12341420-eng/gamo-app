@@ -40,10 +40,10 @@
 ---
 
 ## 3. Typography & Persian RTL System
-- **Font:** `Vazirmatn` (`400`, `500`, `600`, `700`, `800`) loaded via `next/font/google`.
+- **Font:** **`IRANYekanX` / `IRANYekan`** (multi-weight: `300 Light`, `400 Regular`, `500 Medium`, `600 DemiBold`, `700 Bold`, `800 ExtraBold`, `900 Black`) loaded via `@font-face` (`local("IRANYekanX")`, `local("IRANYekan")`, plus `/fonts/iranyekan/*.woff2` when present) with `Vazirmatn` fallback so it never breaks. Use deliberate weight contrast (`300/400` metadata, `500/600` labels, `700/800/900` hero telemetry & headlines).
 - **Direction:** `<html lang="fa" dir="rtl">` throughout.
-- **Telemetry Numbers:** `font-feature-settings: "tnum", "ss01"` on all pace (`km/h`), timers, steps, energy, PULSE, and Toman prices so live numbers never jitter while walking.
-- **Hierarchy:** Oversized bold live telemetry (`44px–56px` for distance/pace during active walk), crisp `18px–22px` section headers, `13px–14px` body, `11px` understated metadata.
+- **Numerals (STRICT):** Always render **English digits (`0-9`)** everywhere (`en-US` formatting, e.g., `149,000 تومان`, `5.42 km/h`, `150%`, `100/120`) with `font-variant-numeric: tabular-nums` so live telemetry numbers never jitter while walking. NEVER convert numbers to Persian digits (`۰-۹`).
+- **Hierarchy:** Oversized bold live telemetry (`44px–56px` weight `800–900` for distance/pace during active walk), crisp `18px–22px` weight `700` section headers, `13px–14px` weight `400/500` body, `11px` weight `400` understated metadata.
 
 ---
 
