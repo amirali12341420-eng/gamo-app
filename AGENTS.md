@@ -19,8 +19,8 @@ T3 Code has **3 independent quota pools**: `Antigravity`, `Codex`, and `Grok Bui
 
 | Quota Bucket (Provider) | Model (Default: `Medium` Effort) | Role & Best Assigned Tasks |
 |---|---|---|
-| **1. `Antigravity` (Google Pool)** | `Gemini 4 Hydrogen` | **Main Orchestrator + primary high-volume workhorse** (interactive components, state, pages, QA) — protects Grok Build pool |
-| **2. `Grok Build` (Shared Pool — Exclusive Models Only)** | `Claude Haiku 5.5` / `Composer 2.5` / `Grok 4.7` (fast UI) → `Claude Sonnet 5.5` / `Opus 5.5` / `Gemini 4 Neon` (flagship luxury UI & core logic) → `Claude Fable 5.2` (hardest blockers) | Luxury UI craft, animations, parallel UI sections, complex features (NEVER invoke Hydrogen or GPT here!) |
+| **1. `Antigravity` (Google Pool)** | `Gemini 4 Hydrogen` | **Main Orchestrator + primary heavy workhorse** (interactive flows, state, walk HUD, integration, QA) |
+| **2. `Grok Build` (Weekly Usage Pool — Grok Models Only)** | `Grok 4.7` (or `Grok 4.6`) | **Parallel UI & layout builder** (shell, cards, club views, styling). **NEVER call Claude/third-party models on Grok Build** (not included in weekly usage; requires extra credits) |
 | **3. `Codex` (ChatGPT Pool)** | `GPT-6.2 Sol` | **Reserve for user's other projects** — escalate ONLY for stubborn TS/build/architecture blockers |
 
 ## 3. Strict File Ownership (Zero Merge Conflicts)

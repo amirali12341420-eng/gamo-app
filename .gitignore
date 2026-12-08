@@ -6,3 +6,5 @@ out/
 .env*.local
 dist/
 coverage/
+*.tsbuildinfo
+

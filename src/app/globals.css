@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "IRANYekan";
+  src: local("IRANYekanX Light"), local("IRANYekanX-Light"), local("IRANYekan Light"), local("IRANYekanWeb-Light");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: local("IRANYekanX"), local("IRANYekanX Regular"), local("IRANYekan"), local("IRANYekanWeb");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: local("IRANYekanX Medium"), local("IRANYekanX-Medium"), local("IRANYekan Medium"), local("IRANYekanWeb-Medium");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: local("IRANYekanX DemiBold"), local("IRANYekanX-DemiBold"), local("IRANYekan DemiBold"), local("IRANYekanWeb-DemiBold");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: local("IRANYekanX Bold"), local("IRANYekanX-Bold"), local("IRANYekan Bold"), local("IRANYekanWeb-Bold");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: local("IRANYekanX ExtraBold"), local("IRANYekanX-ExtraBold"), local("IRANYekan ExtraBold"), local("IRANYekanWeb-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: local("IRANYekanX Black"), local("IRANYekanX-Black"), local("IRANYekan Black"), local("IRANYekanWeb-Black");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #F6F6F3;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #ECECE8;
+  --ink-primary: #111317;
+  --ink-secondary: #3A3F4B;
+  --ink-muted: #666C7A;
+  --accent-kinetic: #0D8A4E;
+  --accent-on-kinetic: #FFFFFF;
+  --accent-luxury: #9E7332;
+  --accent-danger: #D92D20;
+  --border-hairline: rgba(17, 19, 23, 0.09);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #08090C;
+  --bg-surface: #111318;
+  --bg-elevated: #191C24;
+  --ink-primary: #F5F5F3;
+  --ink-secondary: #C5C8D0;
+  --ink-muted: #8A8F9D;
+  --accent-kinetic: #22C55E;
+  --accent-on-kinetic: #08090C;
+  --accent-luxury: #D4B886;
+  --accent-danger: #FF4D4F;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border-hairline);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "IRANYekan", var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+@keyframes gamo-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gamo-tab-enter {
+  animation: gamo-tab-enter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
