@@ -35,10 +35,10 @@ All agents use `tasks/QUEUE.md` as the single source of truth:
 3. No horizontal overflow on `360px` / `375px` mobile viewports.
 4. All icon-only buttons have `aria-label`, visible focus rings, and `>= 44×44px` touch area.
 
-## 6. Token Efficiency & Context Discipline (Mandatory)
-Follow these rules on every turn to cut token usage by 40–60%:
-1. **Byte-Cap Command Output:** Never dump raw logs. Always cap shell output (`2>&1 | head -c 4000` or `tail -c 4000`, `git status -s`, `git diff --stat`).
-2. **Selective File Reads (Progressive Disclosure):** Never read `node_modules/`, `.next/`, `dist/`, lockfiles, or large generated JSON. Use `rg`/grep to find exact lines and read only the required line range. Never re-read files already in context.
-3. **Scoped Task Reading:** Only read your own assigned task file in `tasks/` and your owned directory.
-4. **Terse Handoff Reports (<= 5 Lines):** When finishing a `delegate_task`, return ONLY: (a) changed file paths, (b) `typecheck`/`build` pass or exact error line, (c) blocker if any. Never paste code blocks or long explanations.
-5. **Preserve Prompt Cache:** Keep delegated task briefs compact and self-contained.
+## 6. Token Efficiency & Quota Protection (Strict — Avoid Rate Limits)
+Follow these rules on every turn to cut token burn by 50–70% and avoid hitting account limits:
+1. **Default Effort = `Medium` (Never `High`/`Max` by default):** High/Max thinking burns 2–4× more tokens. Use `Low`/`Medium` for all routine UI and scaffolding; bump to `High` ONLY for hard debugging.
+2. **Protect Frontier Quotas:** Run the T3 Code orchestrator on **`Gemini 4 Hydrogen (Medium)`** (Antigravity) and route ~80% of build volume to **Tier 0–1** (`Hydrogen`, `Grok 4.7`, `Composer 2.5`, `Haiku 5.5`). Reserve `Opus 5.5`, `Neon`, `Fable 5.2`, and `Codex` strictly for complex core logic or stubborn bugs.
+3. **Byte-Cap All Command Output:** Always cap shell output (`npm run build 2>&1 | tail -c 4000`, `npx tsc --noEmit 2>&1 | head -c 4000`, `git status -s`, `git diff --stat`).
+4. **Zero Exploratory Waste (Selective Reads):** Never read `node_modules/`, `.next/`, `dist/`, lockfiles, or unrelated folders. Pass exact target file paths in every `delegate_task` brief and read only needed line ranges.
+5. **Terse Handoff Reports (<= 5 Lines):** Return ONLY changed file paths, `typecheck`/`build` status, and blockers—no code dumps or essays. Never poll running children.
