@@ -8,15 +8,20 @@ Baseline product rules (updated once the full product brief is locked in `DESIGN
 - **High-craft visual design:** Follow `DESIGN.md` strictly. Avoid generic AI-slop templates, unnecessary shadows, or cluttered chrome.
 - **Performance & ergonomics:** Target `LCP < 1.5s`, `CLS < 0.02`, touch targets `>= 44×44px` with `>= 8px` spacing, visible focus rings, and `prefers-reduced-motion` support.
 
-## 2. Benchmark-Driven Agent Routing & Quota Policy (Full Model Arsenal)
-Route every task to the cheapest model that delivers top quality, preserving **Codex** quota and heavy credits:
+## 2. 3-Bucket Provider Isolation & Quota Routing (CRITICAL)
+T3 Code has **3 independent quota pools**: `Antigravity`, `Codex`, and `Grok Build`. Every model invoked inside `Grok Build` drains the **same shared Grok Build quota**.
 
-| Tier | Model (in T3 Code) | Role & Best Assigned Tasks | Quota Policy |
-|------|--------------------|----------------------------|--------------|
-| **Tier 0 (Ultra-Fast Bulk)** | `Claude Haiku 5.5` / `Grok 4.7` / `Composer 2.5` | Boilerplate, mock data, static pages, simple CSS/RTL tweaks, repetitive cards & copy | **Use freely** for simple, well-specified tasks |
-| **Tier 1 (Primary UI & Fast Dev)** | `Gemini 4 Hydrogen` (Antigravity) or `Claude Sonnet 5.5` | Standard UI components, layouts, forms, Tailwind styling, responsive polish | **Primary workhorse** — fast & high coding accuracy (52–56) |
-| **Tier 2 (Frontier UI, Game Logic & Orchestrator)** | `Gemini 4 Neon` or `Claude Opus 5.5` | Complex interactive flows, game mechanics/loops, state machines, page integration, design craft & T3 orchestration | **Use for core product & complex UI** (Coding Agent 58–59) |
-| **Tier 3 (Hardest Blockers Only)** | `Claude Fable 5.2` (or `GPT-6.2 Sol` on Codex) | Deep architecture, gnarly TypeScript/Next.js build bugs, complex backend/security/crypto logic | **Escalate ONLY when Tier 1–2 stall** (preserve Codex quota) |
+**STRICT PROVIDER RULE:**
+- **NEVER run `Gemini 4 Hydrogen` or `GPT-*` through `Grok Build`!**
+- Always call `Gemini 4 Hydrogen` via **`Antigravity`** (its own Google quota).
+- Always call `GPT-6.2 Sol` via **`Codex`** (its own ChatGPT quota).
+- Reserve **`Grok Build`** exclusively for models unavailable in the other two providers (`Claude Haiku/Sonnet/Opus/Fable`, `Gemini 4 Neon`, `Grok 4.7`, `Composer 2.5`).
+
+| Quota Bucket (Provider) | Model (Default: `Medium` Effort) | Role & Best Assigned Tasks |
+|---|---|---|
+| **1. `Antigravity` (Google Pool)** | `Gemini 4 Hydrogen` | **Main Orchestrator + primary high-volume workhorse** (interactive components, state, pages, QA) — protects Grok Build pool |
+| **2. `Grok Build` (Shared Pool — Exclusive Models Only)** | `Claude Haiku 5.5` / `Composer 2.5` / `Grok 4.7` (fast UI) → `Claude Sonnet 5.5` / `Opus 5.5` / `Gemini 4 Neon` (flagship luxury UI & core logic) → `Claude Fable 5.2` (hardest blockers) | Luxury UI craft, animations, parallel UI sections, complex features (NEVER invoke Hydrogen or GPT here!) |
+| **3. `Codex` (ChatGPT Pool)** | `GPT-6.2 Sol` | **Reserve for user's other projects** — escalate ONLY for stubborn TS/build/architecture blockers |
 
 ## 3. Strict File Ownership (Zero Merge Conflicts)
 - Phase 1 defines canonical TypeScript types (`src/types/*`), data/contracts, and shared stores before Phase 2 parallel work begins.
