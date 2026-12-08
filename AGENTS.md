@@ -8,14 +8,15 @@ Baseline product rules (updated once the full product brief is locked in `DESIGN
 - **High-craft visual design:** Follow `DESIGN.md` strictly. Avoid generic AI-slop templates, unnecessary shadows, or cluttered chrome.
 - **Performance & ergonomics:** Target `LCP < 1.5s`, `CLS < 0.02`, touch targets `>= 44×44px` with `>= 8px` spacing, visible focus rings, and `prefers-reduced-motion` support.
 
-## 2. Benchmark-Driven Agent Routing & Quota Policy
-Route every task by complexity so we get maximum quality while preserving **Codex** quota for truly heavy work:
+## 2. Benchmark-Driven Agent Routing & Quota Policy (Full Model Arsenal)
+Route every task to the cheapest model that delivers top quality, preserving **Codex** quota and heavy credits:
 
-| Tier | Agent & Model | Coding Agent Index | Best Assigned Tasks | Quota Policy |
-|------|---------------|-------------------|---------------------|--------------|
-| **Tier 1 (High-Volume UI)** | **Grok Build (`Grok 4.7`)** | **42** | Well-scoped UI components, layout blocks, headers/footers, cards, static pages, CSS/RTL styling & copy | **Use liberally** whenever spec & types are clear |
-| **Tier 2 (Core Interactive & Integration)** | **Antigravity (`Gemini 4 Hydrogen`)** | **52** | Interactive components, game/animation loops, sheets/modals, state wiring, page integration, multi-file refactors, QA & orchestration | **Primary heavy workhorse** |
-| **Tier 3 (Heavy Escalation Only)** | **Codex (`GPT-6.2 Sol`)** | **50** (Terminal-Bench 60.6%, Intelligence 57) | Complex scaffolding, tricky TS/build bugs, complex backend/API/logic, deep performance blockers | **Save quota** — invoke ONLY for heavy/tricky tasks that Tier 1/2 struggle with |
+| Tier | Model (in T3 Code) | Role & Best Assigned Tasks | Quota Policy |
+|------|--------------------|----------------------------|--------------|
+| **Tier 0 (Ultra-Fast Bulk)** | `Claude Haiku 5.5` / `Grok 4.7` / `Composer 2.5` | Boilerplate, mock data, static pages, simple CSS/RTL tweaks, repetitive cards & copy | **Use freely** for simple, well-specified tasks |
+| **Tier 1 (Primary UI & Fast Dev)** | `Gemini 4 Hydrogen` (Antigravity) or `Claude Sonnet 5.5` | Standard UI components, layouts, forms, Tailwind styling, responsive polish | **Primary workhorse** — fast & high coding accuracy (52–56) |
+| **Tier 2 (Frontier UI, Game Logic & Orchestrator)** | `Gemini 4 Neon` or `Claude Opus 5.5` | Complex interactive flows, game mechanics/loops, state machines, page integration, design craft & T3 orchestration | **Use for core product & complex UI** (Coding Agent 58–59) |
+| **Tier 3 (Hardest Blockers Only)** | `Claude Fable 5.2` (or `GPT-6.2 Sol` on Codex) | Deep architecture, gnarly TypeScript/Next.js build bugs, complex backend/security/crypto logic | **Escalate ONLY when Tier 1–2 stall** (preserve Codex quota) |
 
 ## 3. Strict File Ownership (Zero Merge Conflicts)
 - Phase 1 defines canonical TypeScript types (`src/types/*`), data/contracts, and shared stores before Phase 2 parallel work begins.
